@@ -1,0 +1,364 @@
+basePath: /api/roles
+definitions:
+  models.Permission:
+    properties:
+      action:
+        description: '"create", "delete"'
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      service:
+        description: '"chat", "user", "auth"'
+        type: string
+      status:
+        description: -1=deleted, 0=inactive, 1=active
+        type: integer
+      updated_at:
+        type: string
+      updated_by:
+        type: string
+    type: object
+  models.Role:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      permissions:
+        items:
+          $ref: '#/definitions/models.Permission'
+        type: array
+      status:
+        description: -1=deleted, 0=inactive, 1=active
+        type: integer
+      updated_at:
+        type: string
+      updated_by:
+        type: string
+    type: object
+  models.RolePermission:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: string
+      id:
+        type: string
+      permission:
+        $ref: '#/definitions/models.Permission'
+      permission_id:
+        type: string
+      role:
+        $ref: '#/definitions/models.Role'
+      role_id:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: string
+    type: object
+  models.RoleWithPermission:
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      permission:
+        items:
+          $ref: '#/definitions/models.Permission'
+        type: array
+    type: object
+info:
+  contact: {}
+  description: This is the Role Service API documentation.
+  title: Role Service API
+  version: "1.0"
+paths:
+  /permissions:
+    get:
+      description: Retrieve a list of all permissions
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Permission'
+            type: array
+      summary: Get all permissions
+      tags:
+      - permissions
+    post:
+      consumes:
+      - application/json
+      description: Create a new permission
+      parameters:
+      - description: Permission info
+        in: body
+        name: permission
+        required: true
+        schema:
+          $ref: '#/definitions/models.Permission'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Permission'
+      summary: Create a new permission
+      tags:
+      - permissions
+  /permissions/{permissionId}:
+    delete:
+      description: Remove permission by ID
+      parameters:
+      - description: Permission ID
+        in: path
+        name: permissionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      summary: Delete a permission
+      tags:
+      - permissions
+    get:
+      description: Get permission details by permission ID
+      parameters:
+      - description: Permissions ID
+        in: path
+        name: permissionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Permission'
+      summary: Get a permission by ID
+      tags:
+      - permissions
+    put:
+      consumes:
+      - application/json
+      description: Update permission fields
+      parameters:
+      - description: Permission ID
+        in: path
+        name: permissionId
+        required: true
+        type: string
+      - description: Updated permission info
+        in: body
+        name: permission
+        required: true
+        schema:
+          $ref: '#/definitions/models.Permission'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Permission'
+      summary: Update a permission
+      tags:
+      - permissions
+  /permissions/{uuids}:
+    get:
+      description: Retrieve a list of all roles with permissions
+      parameters:
+      - description: Permissions IDs
+        in: path
+        name: uuids
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Permission'
+      summary: Get all roles with permissions
+      tags:
+      - permissions
+  /role-permissions:
+    post:
+      consumes:
+      - application/json
+      description: Create a new rolePermission
+      parameters:
+      - description: Role Permission info
+        in: body
+        name: rolePermission
+        required: true
+        schema:
+          $ref: '#/definitions/models.RolePermission'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.RolePermission'
+      summary: Create a new rolePermission
+      tags:
+      - permissions
+  /role-permissions/{uuid}:
+    get:
+      description: Get role with permissions details by role ID
+      parameters:
+      - description: Role ID
+        in: path
+        name: permissionId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.RoleWithPermission'
+      summary: Get a role with permissions by ID
+      tags:
+      - permissions
+  /roles:
+    get:
+      description: Retrieve a list of all roles
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Role'
+            type: array
+      summary: Get all roles
+      tags:
+      - roles
+    post:
+      consumes:
+      - application/json
+      description: Create a new role
+      parameters:
+      - description: Role info
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/models.Role'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Role'
+      summary: Create a new role
+      tags:
+      - roles
+  /roles/{roleId}:
+    delete:
+      description: Remove role by ID
+      parameters:
+      - description: Role ID
+        in: path
+        name: roleId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      summary: Delete a role
+      tags:
+      - roles
+    get:
+      description: Get role details by role ID
+      parameters:
+      - description: Role ID
+        in: path
+        name: roleId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Role'
+      summary: Get a role by ID
+      tags:
+      - roles
+    put:
+      consumes:
+      - application/json
+      description: Update role fields like name, description
+      parameters:
+      - description: Role ID
+        in: path
+        name: roleId
+        required: true
+        type: string
+      - description: Updated role info
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/models.Role'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Role'
+      summary: Update a role
+      tags:
+      - roles
+  /roles/{uuids}:
+    get:
+      description: Retrieve a list of all roles IDs
+      parameters:
+      - description: Roles IDs
+        in: path
+        name: uuids
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Role'
+      summary: Get all roles by IDs
+      tags:
+      - roles
+swagger: "2.0"
